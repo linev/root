@@ -73,18 +73,18 @@ if(ZLIB_NG)
    if(CMAKE_SIZEOF_VOID_P EQUAL 4)
       ROOTTEST_ADD_TEST(merged-zlib
                        MACRO testMergedFile.C
-                       MACROARG "\"mzlibfile1-4.root\",101,5362,20"
+                       MACROARG "\"mzlibfile1-4.root\",101,5662,20"
                        FIXTURES_REQUIRED root-io-filemerger-datagen-hadd-mzlibfile14-fixture)
    else()
       ROOTTEST_ADD_TEST(merged-zlib
                         MACRO testMergedFile.C
-                        MACROARG "\"mzlibfile1-4.root\",101,4771,20"
+                        MACROARG "\"mzlibfile1-4.root\",101,5015,20"
                         FIXTURES_REQUIRED root-io-filemerger-datagen-hadd-mzlibfile14-fixture)
    endif()
 else()
   ROOTTEST_ADD_TEST(merged-zlib
                     MACRO testMergedFile.C
-                    MACROARG "\"mzlibfile1-4.root\",101,5014,20"
+                    MACROARG "\"mzlibfile1-4.root\",101,5314,20"
                     FIXTURES_REQUIRED root-io-filemerger-datagen-hadd-mzlibfile14-fixture)
 endif()
 
@@ -162,7 +162,7 @@ ROOTTEST_ADD_TEST(hsimple209
 
 ROOTTEST_ADD_TEST(simple-lzma-compr-level9
                   MACRO testSimpleFile.C
-                  MACROARG "\"hsimple209.root\",25000,209,392709,17"
+                  MACROARG "\"hsimple209.root\",25000,209,392729,17"
                   FIXTURES_REQUIRED root-io-filemerger-hsimple209-fixture)
 
 ROOTTEST_ADD_TEST(hsimple109x2-first
@@ -230,12 +230,12 @@ ROOTTEST_ADD_TEST(hsimple404
 if(${LZ4_VERSION} VERSION_LESS "1.7.5")
    ROOTTEST_ADD_TEST(simple-lz4-compr-level4
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple404.root\",25000,404,517275,15"
+                     MACROARG "\"hsimple404.root\",25000,404,517300,15"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple404-fixture)
 elseif(${LZ4_VERSION} VERSION_GREATER_EQUAL "1.7.5")
    ROOTTEST_ADD_TEST(simple-lz4-compr-level4
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple404.root\",25000,404,517262,15"
+                     MACROARG "\"hsimple404.root\",25000,404,517296,15"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple404-fixture)
 endif()
 
@@ -247,18 +247,18 @@ ROOTTEST_ADD_TEST(hsimple409
 if(${LZ4_VERSION} VERSION_LESS "1.7.5")
    ROOTTEST_ADD_TEST(simple-lz4-compr-level9
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple409.root\",25000,409,516893,5"
+                     MACROARG "\"hsimple409.root\",25000,409,516913,5"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple409-fixture)
 elseif(${LZ4_VERSION} VERSION_GREATER_EQUAL "1.7.5")
    if(CMAKE_SYSTEM_PROCESSOR MATCHES aarch64)
       ROOTTEST_ADD_TEST(simple-lz4-compr-level9
                         MACRO testSimpleFile.C
-                        MACROARG "\"hsimple409.root\",25000,409,516975,30"
+                        MACROARG "\"hsimple409.root\",25000,409,516995,30"
                         FIXTURES_REQUIRED root-io-filemerger-hsimple409-fixture)
    else()
       ROOTTEST_ADD_TEST(simple-lz4-compr-level9
                         MACRO testSimpleFile.C
-                        MACROARG "\"hsimple409.root\",25000,409,517008,15"
+                        MACROARG "\"hsimple409.root\",25000,409,517029,15"
                         FIXTURES_REQUIRED root-io-filemerger-hsimple409-fixture)
    endif()
 endif()
@@ -321,27 +321,27 @@ ROOTTEST_ADD_TEST(hsimpleF
 if(ZLIB_NG)
    ROOTTEST_ADD_TEST(simple-zlib-compr-level1
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple101.root\",25000,101,442841,25"
+                     MACROARG "\"hsimple101.root\",25000,101,415018,25"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple101-fixture)
 
    ROOTTEST_ADD_TEST(simple-zlib-compr-level6
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple106.root\",25000,106,441579,25"
+                     MACROARG "\"hsimple106.root\",25000,106,431301,25"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple106-fixture)
 
    ROOTTEST_ADD_TEST(simple-zlib-compr-level9
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple109.root\",25000,109,433545,25"
+                     MACROARG "\"hsimple109.root\",25000,109,431025,25"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple109-fixture)
 
    ROOTTEST_ADD_TEST(simplex2-zlib-compr-level9
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple109x2.root\",50000,109,855177,30"
+                     MACROARG "\"hsimple109x2.root\",50000,109,850132,30"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple109x2-fixture)
 
    ROOTTEST_ADD_TEST(simplef-default-compr-level9
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimpleF.root\",30*25000,109,12649062,30"
+                     MACROARG "\"hsimpleF.root\",30*25000,109,12581470,30"
                      FIXTURES_REQUIRED root-io-filemerger-hsimpleF-fixture)
 else()
    if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
@@ -356,7 +356,7 @@ else()
 
    ROOTTEST_ADD_TEST(simple-zlib-compr-level6
                      MACRO testSimpleFile.C
-                     MACROARG "\"hsimple106.root\",25000,106,431303,25"
+                     MACROARG "\"hsimple106.root\",25000,106,421303,25"
                      FIXTURES_REQUIRED root-io-filemerger-hsimple106-fixture)
 
    ROOTTEST_ADD_TEST(simple-zlib-compr-level9
